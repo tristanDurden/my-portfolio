@@ -2,21 +2,26 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { ModeToggle } from "./ModeToggle";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+  const scrollToSection = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
     e.preventDefault();
     const element = document.getElementById(sectionId);
     if (element) {
       const navbarHeight = 230; // Height accounting for expanded mobile menu and padding
       const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navbarHeight;
+      const offsetPosition =
+        elementPosition + window.pageYOffset - navbarHeight;
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth'
+        behavior: "smooth",
       });
       setIsMenuOpen(false); // Close menu after clicking
     }
@@ -30,7 +35,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="p-4 shadow-md sticky top-0 bg-background z-10">
+    <nav className="p-4 shadow-md sticky top-0 bg-background/50 backdrop-blur-lg z-10">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center">
           <Link href="/" className="text-xl font-bold">
@@ -38,7 +43,8 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-4">
+          <div className="hidden md:flex space-x-4 items-center">
+            <ModeToggle />
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -80,4 +86,4 @@ export default function Navbar() {
       </div>
     </nav>
   );
-} 
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
+import { ThemeProvider } from "./components/theme-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,11 +16,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Dima Leichenko | Web Developer",
-  description: "Portfolio website of Dima Leichenko, a web developer specializing in React, Next.js, and modern web technologies.",
+  description:
+    "Portfolio website of Dima Leichenko, a web developer specializing in React, Next.js, and modern web technologies.",
   icons: {
-    icon: [
-      { rel: 'icon', url: '/favicon.ico' }
-    ],
+    icon: [{ rel: "icon", url: "/favicon.ico" }],
   },
 };
 
@@ -29,12 +29,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
-        <Analytics />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+          <Analytics />
+        </ThemeProvider>
       </body>
     </html>
   );
