@@ -17,10 +17,10 @@ const portfolioItems = [
       "First big pet project. Using React and Nextjs as main libs. For now it s only FrontEnd. But I already work on BackEnd with database.",
   },
   {
-    title: "Project Three",
-    url: "#",
-    thumbnail: "/file.svg",
-    description: "Description of project three",
+    title: "Habit Hero Tracker",
+    url: "https://habittracking.site",
+    thumbnail: "/habit-hero-thumbnail.png",
+    description: "Habit Hero is a cross-platform, mobile-friendly (fully responsive) habit tracking application built with Next.js and TypeScript. It uses MySQL via Prisma ORM for reliable data management and features synchronization across devices, with offline support for uninterrupted tracking. The interface is built with shadcn/ui components for a clean, modern user experience. The project is under active, ongoing development with continuous improvements and new features.",
   },
 ];
 
